@@ -1,3 +1,5 @@
+import math
+
 from typing import Dict, Any, Optional
 from canadian_tax_data import CanadianTaxData
 
@@ -131,13 +133,20 @@ class User:
                 return current_val
             try:
                 val = float(cleaned)
+
+                if not math.isfinite(val):
+                    print("    [Error] Please enter a finite number.")
+                    continue
+
                 if val < 0:
                     print("    [Error] Amount cannot be negative.")
                     continue
+
                 return round(val, 2)
+
             except ValueError:
                 print("    [Error] Please enter a valid numeric dollar amount.")
-
+                
     def collect_financial_data(self) -> Dict[str, Any]:
         """
         Menu-driven loop to collect realistic annual Canadian financial data.
