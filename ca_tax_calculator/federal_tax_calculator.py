@@ -77,11 +77,12 @@ class FederalTaxCalculator(TaxCalculator):
         raw_credits: Dict[str, float] = tax_profile["details"]["tax_credit_inputs_raw"]
 
         taxable_income = taxable_data["net_taxable_income"]
+        net_income = taxable_data["line_23600_net_income"]
         gross_federal_tax = self.calculate_gross_bracket_tax(taxable_income)
         marginal_rate = self.get_marginal_rate(taxable_income)
 
         # 1. Base Non-Refundable Credits (multiplied by 14.0% lowest federal rate)
-        bpa_amount = self._calculate_federal_bpa(taxable_income)
+        bpa_amount = self._calculate_federal_bpa(net_income)
         canada_employment_amount = min(
             raw_taxable["employment_income"],
             self._rules["canada_employment_amount_max"],
@@ -90,7 +91,7 @@ class FederalTaxCalculator(TaxCalculator):
         tuition_fees = raw_credits["tuition_fees"]
         claimable_medical = self.calculate_claimable_medical_expenses(
             raw_credits["medical_expenses"],
-            taxable_income,
+            max(0.0, net_income),
             max_threshold=2890.00 #source: https://www.budget.canada.ca/2026/report-rapport/tm-mf-en.html#a35
         )
 
