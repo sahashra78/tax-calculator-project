@@ -1,3 +1,4 @@
+import math
 from abc import ABC, abstractmethod
 from typing import List, Tuple, Dict, Any
 
@@ -17,7 +18,16 @@ class TaxCalculator(ABC):
         Computes gross progressive tax across marginal income brackets
         before applying non-refundable tax credits, surtaxes, or abatements.
         """
-        if taxable_income <= 0:
+        if not isinstance(taxable_income, (int, float)):
+            raise ValueError("Taxable income must be numeric.")
+
+        if not math.isfinite(taxable_income):
+            raise ValueError("Taxable income must be finite.")
+
+        if taxable_income < 0:
+            raise ValueError("Taxable income cannot be negative.")
+
+        if taxable_income == 0:
             return 0.0
 
         gross_tax: float = 0.0
@@ -35,7 +45,13 @@ class TaxCalculator(ABC):
 
     def get_marginal_rate(self, taxable_income: float) -> float:
         """Returns the marginal tax rate (as a decimal) for the user's top dollar."""
-        if taxable_income <= 0:
+        if not isinstance(taxable_income, (int, float)):
+            raise ValueError("Taxable income must be numeric.")
+
+        if not math.isfinite(taxable_income) or taxable_income < 0:
+            raise ValueError("Taxable income must be finite and non-negative.")
+
+        if taxable_income == 0:
             return self._brackets[0][1]
 
         for upper_limit, rate in self._brackets:
