@@ -65,8 +65,8 @@ class TaxCalculator(ABC):
         medical_expenses: float, net_income: float, max_threshold: float = 2834.00
     ) -> float:
         """
-        Computes allowable medical expenses exceeding the lesser of
-        3% of net income or the indexed maximum threshold ($2,834 for 2026 Federal).
+        Calculate the medical-expense amount above the lesser of
+        3% of net income or the supplied jurisdictional maximum.
         """
         if medical_expenses <= 0:
             return 0.0

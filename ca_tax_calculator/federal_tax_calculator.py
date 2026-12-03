@@ -89,7 +89,9 @@ class FederalTaxCalculator(TaxCalculator):
         cpp_ei_paid = raw_credits["cpp_qpp_ei_paid"]
         tuition_fees = raw_credits["tuition_fees"]
         claimable_medical = self.calculate_claimable_medical_expenses(
-            raw_credits["medical_expenses"], taxable_income
+            raw_credits["medical_expenses"],
+            taxable_income,
+            max_threshold=2890.00 #source: https://www.budget.canada.ca/2026/report-rapport/tm-mf-en.html#a35
         )
 
         base_credit_base = (
