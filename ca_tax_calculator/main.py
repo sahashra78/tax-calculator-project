@@ -6,10 +6,8 @@ from tax_report import TaxReport
 
 
 class TaxAppCLI:
-    """
-    Main Command-Line Interface controller for the 2026 Canadian
-    Federal & Provincial/Territorial Income Tax Calculator.
-    """
+    """CLI menu for the 2026 Canadian income tax calculator."""
+
     def __init__(self) -> None:
         self._federal_calculator = FederalTaxCalculator()
 
@@ -39,13 +37,7 @@ class TaxAppCLI:
         print("  • Plus: 50% of realized capital gains (only 50% is included in taxable income)\n")
 
     def _run_tax_workflow(self) -> None:
-        """
-        Orchestrates the end-to-end tax flow:
-        1. Instantiate User & establish tax residency first
-        2. Run interactive menu loop to collect financial data & build tax profile
-        3. Pass profile to Federal and Provincial/Territorial calculators
-        4. Generate and display the final TaxReport
-        """
+        """Runs residency setup, data collection, tax calculation, and report output."""
         name = input("\nEnter taxpayer's name (press Enter for 'Taxpayer'): ")
         user = User(name=name)
 
@@ -71,7 +63,7 @@ class TaxAppCLI:
         report.display_summary()
 
     def run(self) -> None:
-        """Starts the main interactive application loop."""
+        """Main menu loop."""
         while True:
             self.display_main_menu()
             choice = input("Select an option (1-4): ").strip()
