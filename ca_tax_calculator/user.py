@@ -217,7 +217,7 @@ class User:
     def _menu_non_taxable_income(self) -> None:
         print("\n--- NON-TAXABLE INCOME & RECEIPTS (EXCLUDED FROM TAXABLE INCOME) ---")
         self._non_taxable_sources["tfsa_withdrawals_gains"] = self._prompt_amount(
-            "TFSA Withdrawals & Investment Growth", self._non_taxable_sources["tfsa_withdrawals_gains"]
+            "TFSA Withdrawals (Cash Received)", self._non_taxable_sources["tfsa_withdrawals_gains"]
         )
         self._non_taxable_sources["primary_residence_gain"] = self._prompt_amount(
             "Principal Residence Sale Gain (Exempt)", self._non_taxable_sources["primary_residence_gain"]
@@ -233,7 +233,7 @@ class User:
     def _menu_deductions(self) -> None:
         print("\n--- TAX DEDUCTIONS (REDUCE NET & TAXABLE INCOME) ---")
         self._deductions["rrsp_fhsa_contributions"] = self._prompt_amount(
-            "RRSP & FHSA Contributions", self._deductions["rrsp_fhsa_contributions"]
+            "Eligible RRSP/FHSA Deduction Amount", self._deductions["rrsp_fhsa_contributions"]
         )
         self._deductions["child_care_expenses"] = self._prompt_amount(
             "Eligible Child Care Expenses (T778)", self._deductions["child_care_expenses"]
