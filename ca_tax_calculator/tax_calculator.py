@@ -1,4 +1,3 @@
-import math
 from abc import ABC, abstractmethod
 from typing import List, Tuple, Dict, Any
 
@@ -18,16 +17,7 @@ class TaxCalculator(ABC):
         Computes gross progressive tax across marginal income brackets
         before applying non-refundable tax credits, surtaxes, or abatements.
         """
-        if not isinstance(taxable_income, (int, float)):
-            raise ValueError("Taxable income must be numeric.")
-
-        if not math.isfinite(taxable_income):
-            raise ValueError("Taxable income must be finite.")
-
-        if taxable_income < 0:
-            raise ValueError("Taxable income cannot be negative.")
-
-        if taxable_income == 0:
+        if taxable_income <= 0:
             return 0.0
 
         gross_tax: float = 0.0
@@ -45,13 +35,7 @@ class TaxCalculator(ABC):
 
     def get_marginal_rate(self, taxable_income: float) -> float:
         """Returns the marginal tax rate (as a decimal) for the user's top dollar."""
-        if not isinstance(taxable_income, (int, float)):
-            raise ValueError("Taxable income must be numeric.")
-
-        if not math.isfinite(taxable_income) or taxable_income < 0:
-            raise ValueError("Taxable income must be finite and non-negative.")
-
-        if taxable_income == 0:
+        if taxable_income <= 0:
             return self._brackets[0][1]
 
         for upper_limit, rate in self._brackets:
@@ -65,8 +49,8 @@ class TaxCalculator(ABC):
         medical_expenses: float, net_income: float, max_threshold: float = 2834.00
     ) -> float:
         """
-        Calculate the medical-expense amount above the lesser of
-        3% of net income or the supplied jurisdictional maximum.
+        Computes allowable medical expenses exceeding the lesser of
+        3% of net income or the indexed maximum threshold ($2,834 for 2026 Federal).
         """
         if medical_expenses <= 0:
             return 0.0

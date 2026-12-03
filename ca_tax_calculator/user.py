@@ -1,5 +1,3 @@
-import math
-
 from typing import Dict, Any, Optional
 from canadian_tax_data import CanadianTaxData
 
@@ -133,20 +131,13 @@ class User:
                 return current_val
             try:
                 val = float(cleaned)
-
-                if not math.isfinite(val):
-                    print("    [Error] Please enter a finite number.")
-                    continue
-
                 if val < 0:
                     print("    [Error] Amount cannot be negative.")
                     continue
-
                 return round(val, 2)
-
             except ValueError:
                 print("    [Error] Please enter a valid numeric dollar amount.")
-                
+
     def collect_financial_data(self) -> Dict[str, Any]:
         """
         Menu-driven loop to collect realistic annual Canadian financial data.
@@ -305,15 +296,8 @@ class User:
 
         # Line 23600 / 26000: Net & Taxable Income after deductions
         total_deductions = round(sum(self._deductions.values()), 2)
+        taxable_income = round(max(0.0, line_15000_total_income - total_deductions), 2)
 
-        # Simplified calculation of CRA Line 23600.
-        net_income = round(
-            line_15000_total_income - total_deductions, 2
-        )
-
-        # This estimator currently models no additional deductions
-        # between net income and taxable income.
-        taxable_income = round(max(0.0, net_income), 2)
         return {
             "tax_year": CanadianTaxData.TAX_YEAR,
             "residency": {
@@ -323,7 +307,6 @@ class User:
             },
             "taxable": {
                 "line_15000_total_income": line_15000_total_income,
-                "line_23600_net_income": net_income,
                 "total_deductions": total_deductions,
                 "net_taxable_income": taxable_income,
                 "taxable_capital_gains": taxable_cap_gains,

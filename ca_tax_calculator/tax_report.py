@@ -92,10 +92,6 @@ class TaxReport:
         print("-" * width)
         print(f"  CRA Line 15000 - Total Income         :  ${taxable['line_15000_total_income']:>13,.2f}")
         print(f"  Less: Total Deductions (RRSP/FHSA/etc): -${taxable['total_deductions']:>13,.2f}")
-        print(
-            f"  CRA Line 23600 - Net Income           : "
-            f"${taxable['line_23600_net_income']:>13,.2f}"
-            )
         print(f"  CRA Line 26000 - Taxable Income       :  ${taxable['net_taxable_income']:>13,.2f}")
 
         # Section 2: Federal Tax Breakdown

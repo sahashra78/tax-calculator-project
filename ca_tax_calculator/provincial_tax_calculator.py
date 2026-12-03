@@ -121,12 +121,11 @@ class ProvincialTaxCalculator(TaxCalculator):
         raw_credits: Dict[str, float] = tax_profile["details"]["tax_credit_inputs_raw"]
 
         taxable_income = taxable_data["net_taxable_income"]
-        net_income = taxable_data["line_23600_net_income"]
         gross_prov_tax = self.calculate_gross_bracket_tax(taxable_income)
         marginal_rate = self.get_marginal_rate(taxable_income)
 
         # 1. Base Non-Refundable Credits
-        bpa_amount = self._calculate_provincial_bpa(net_income)
+        bpa_amount = self._calculate_provincial_bpa(taxable_income)
         cpp_ei_paid = raw_credits["cpp_qpp_ei_paid"]
         claimable_medical = self.calculate_claimable_medical_expenses(
             raw_credits["medical_expenses"], taxable_income
