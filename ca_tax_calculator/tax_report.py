@@ -117,7 +117,7 @@ class TaxReport:
         print("\n[4] FINAL SUMMARY & TAX RATES")
         print("-" * width)
         print(f"  Total Combined Income Tax Payable     :  ${total_tax:>13,.2f}")
-        print(f"  Combined Marginal Tax Rate            : {marginal_rate:>13.2f}%")
+        print(f"  Approx. Combined Marginal Rate        : {marginal_rate:>13.2f}%")
         print(f"  Average Tax Rate (on Taxable Income)  : {avg_rate:>13.2f}%")
         print(f"  Effective Tax Rate (on Gross Cash)    : {eff_rate:>13.2f}%")
         print(f"  Net After-Tax Cash Retained           :  ${net_cash:>13,.2f}")

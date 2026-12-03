@@ -140,10 +140,12 @@ class ProvincialTaxCalculator(TaxCalculator):
                 CanadianTaxData.FEDERAL_RULES["canada_employment_amount_max"],
             )
 
-        # Quebec (Revenu Québec) does not grant a separate tuition credit at 14% in the same T1 schedule;
-        # other provinces allow tuition at the lowest rate (simplified here for non-QC jurisdictions)
-        tuition_credit_base = 0.0 if self._province_code == "QC" else raw_credits["tuition_fees"]
-
+        # AB, ON, and SK do not provide credits for new provincial tuition fees.
+        # Quebec has a separate tuition credit that is not implemented here.
+        if self._province_code in ("AB", "ON", "SK", "QC"):
+            tuition_credit_base = 0.0
+        else:
+            tuition_credit_base = raw_credits["tuition_fees"]
         base_credit_pool = (
             bpa_amount
             + cpp_ei_paid
