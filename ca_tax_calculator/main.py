@@ -93,5 +93,8 @@ class TaxAppCLI:
 
 
 if __name__ == "__main__":
-    app = TaxAppCLI()
-    app.run()
+    try:
+        app = TaxAppCLI()
+        app.run()
+    except (KeyboardInterrupt, EOFError):
+        print("\nProgram interrupted. Exiting gracefully.")
