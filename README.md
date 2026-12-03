@@ -4,7 +4,7 @@ A Python command-line application that **estimates** federal and provincial/terr
 
 ## Run the application
 
-Requirements: Python 3.9 or later. No extra libraries shoud be needed
+Requirements: Python 3.9 or later. No extra libraries should be needed
 
 From the repository root:
 
@@ -40,9 +40,9 @@ The application collects a `tax_profile` using `User`, passes it to the two calc
 
 ## Tax assumptions and limitations
 
-- The application is created to estiomate 2026 income tax using selected tax brackets and credits.
+- The application is created to estimate 2026 income tax using selected tax brackets and credits.
 - It assumes entered deductions and credit amounts are eligible and does not implement every limit, carryforward, income adjustment, or special tax.
-- The original provincial tuition calculation haschanged and as it was discontinued in Ontario and Saskatchewan (and Alberta), while Québec has different rules.
+- The original provincial tuition calculation has changed and as it was discontinued in Ontario and Saskatchewan (and Alberta), while Québec has different rules.
 - The Ontario Health Premium is not included. Marginal-rate and retained-cash figures should be treated as estimates.
 - For Manitoba, the current code retains **$47,564 / $101,200** from the **CRA general 2026 personal-tax page**. The **CRA Manitoba-specific payroll tables** instead state **$47,000 / $100,000**. This discrepancy is documented rather than silently changing the code.
 
