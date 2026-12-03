@@ -5,11 +5,7 @@ from canadian_tax_data import CanadianTaxData
 
 
 class User:
-    """
-    Represents a Canadian taxpayer for the 2026 tax year.
-    Requires valid provincial/territorial tax residency before collecting
-    income, deductions, and tax credits via an interactive menu loop.
-    """
+    """Stores taxpayer details, residency, and 2026 financial inputs."""
 
     def __init__(self, name: str = "Taxpayer", residency: Optional[str] = None) -> None:
         self._name: str = name.strip() if name and name.strip() else "Taxpayer"
@@ -55,7 +51,7 @@ class User:
     # --- Residency Establishment (Mandatory Gatekeeper) ---
 
     def set_residency(self, jurisdiction_input: str) -> None:
-        """Validates and sets the user's province or territory of residence (as of Dec 31)."""
+        """Sets the user's province or territory of residence (as of Dec 31)."""
         code = CanadianTaxData.resolve_jurisdiction(jurisdiction_input)
         self._province_code = code
         self._province_name = CanadianTaxData.get_jurisdiction_name(code)
@@ -73,7 +69,7 @@ class User:
     #             print(f"[Residency Error] {e}\n")
 
     def prompt_residency(self) -> None:
-        """Displays a numbered menu of Canadian provinces/territories until a valid choice is made."""
+        """Displays a numbered list of provinces/territories until a valid one is chosen."""
         # Sort jurisdictions alphabetically by full name
         jurisdictions = sorted(
             CanadianTaxData.JURISDICTION_NAMES.items(),
@@ -125,7 +121,7 @@ class User:
 
     @staticmethod
     def _prompt_amount(label: str, current_val: float) -> float:
-        """Prompts for a non-negative dollar amount, allowing user to keep existing value."""
+        """Prompts for a non-negative dollar amount (or keeps the current value on Enter)."""
         while True:
             raw = input(f"  {label} [Current: ${current_val:,.2f}] (Enter amount or press Enter to keep): ")
             cleaned = raw.replace("$", "").replace(",", "").strip()
@@ -148,11 +144,7 @@ class User:
                 print("    [Error] Please enter a valid numeric dollar amount.")
                 
     def collect_financial_data(self) -> Dict[str, Any]:
-        """
-        Menu-driven loop to collect realistic annual Canadian financial data.
-        Blocks execution until tax residency is established.
-        Returns the fully structured dictionary ready for the calculators.
-        """
+        """Runs the main input menu loop and returns the completed tax profile dict."""
         if not self.is_residency_established:
             self.prompt_residency()
         marker_width = 120
@@ -265,10 +257,7 @@ class User:
     # --- Taxable vs. Non-Taxable Calculations & Structured Output ---
 
     def get_structured_tax_profile(self) -> Dict[str, Any]:
-        """
-        Applies Canadian tax inclusion/gross-up rules and returns a structured
-        dictionary containing 'residency', 'taxable', 'non_taxable', and 'details'.
-        """
+        """Applies inclusion/gross-up rules and builds the structured tax profile dict."""
         if not self.is_residency_established:
             raise RuntimeError("Cannot generate tax profile before establishing tax residency.")
 
@@ -306,13 +295,12 @@ class User:
         # Line 23600 / 26000: Net & Taxable Income after deductions
         total_deductions = round(sum(self._deductions.values()), 2)
 
-        # Simplified calculation of CRA Line 23600.
+        # Simplified Line 23600 net income
         net_income = round(
             line_15000_total_income - total_deductions, 2
         )
 
-        # This estimator currently models no additional deductions
-        # between net income and taxable income.
+        # No extra deductions modeled between net income and taxable income
         taxable_income = round(max(0.0, net_income), 2)
         return {
             "tax_year": CanadianTaxData.TAX_YEAR,

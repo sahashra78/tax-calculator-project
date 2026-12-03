@@ -2,10 +2,7 @@ from typing import Dict, Any
 
 
 class TaxReport:
-    """
-    Compiles and formats the 2026 Canadian Personal Income Tax Summary Report
-    from the User tax profile and Federal/Provincial calculation outputs.
-    """
+    """Formats and prints the 2026 Canadian income tax summary report."""
 
     def __init__(
         self,
@@ -18,16 +15,13 @@ class TaxReport:
         self._prov: Dict[str, float] = provincial_result
 
     def calculate_total_tax(self) -> float:
-        """Returns combined Net Federal and Net Provincial/Territorial income tax."""
+        """Returns combined Net Federal and Net Provincial/Territorial tax."""
         return round(
             self._fed["net_federal_tax"] + self._prov["net_provincial_tax"], 2
         )
 
     def calculate_net_after_tax_cash(self) -> float:
-        """
-        Calculates total after-tax cash retained from all actual cash inflows
-        (both taxable cash income and non-taxable receipts, minus income tax payable).
-        """
+        """Returns total gross cash inflow minus total tax payable."""
         gross_cash = self._profile["non_taxable"]["total_gross_cash_inflow"]
         return round(gross_cash - self.calculate_total_tax(), 2)
 
@@ -39,24 +33,21 @@ class TaxReport:
         return round((self.calculate_total_tax() / taxable_income) * 100, 2)
 
     def calculate_effective_cash_tax_rate(self) -> float:
-        """Total tax divided by Total Gross Cash Inflow including tax-free items (%)."""
+        """Total tax divided by Total Gross Cash Inflow (%)."""
         gross_cash = self._profile["non_taxable"]["total_gross_cash_inflow"]
         if gross_cash <= 0:
             return 0.0
         return round((self.calculate_total_tax() / gross_cash) * 100, 2)
 
     def calculate_combined_marginal_rate(self) -> float:
-        """
-        Combined top Federal + Provincial/Territorial marginal rate (%).
-        Accounts for the 16.5% Quebec federal abatement when resident in QC.
-        """
+        """Combined Federal + Provincial/Territorial marginal rate (%), including QC abatement."""
         fed_marginal = self._fed["federal_marginal_rate"]
         if self._profile["residency"]["province_code"] == "QC":
             fed_marginal = round(fed_marginal * (1.0 - 0.165), 2)
         return round(fed_marginal + self._prov["provincial_marginal_rate"], 2)
 
     def display_summary(self) -> None:
-        """Prints a comprehensive T1-style Canadian tax breakdown to the console."""
+        """Prints the T1-style Canadian tax breakdown to the console."""
         residency = self._profile["residency"]
         taxable = self._profile["taxable"]
         non_taxable = self._profile["non_taxable"]
