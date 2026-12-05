@@ -46,6 +46,21 @@ The application collects a `tax_profile` using `User`, passes it to the two calc
 - The Ontario Health Premium is not included. Marginal-rate and retained-cash figures should be treated as estimates.
 - For Manitoba, the current code retains **$47,564 / $101,200** from the **CRA general 2026 personal-tax page**. The **CRA Manitoba-specific payroll tables** instead state **$47,000 / $100,000**. This discrepancy is documented rather than silently changing the code.
 
+## Sample File Output 
+
+![Image description](/home/artemis/Pictures/Screenshots/Screenshot From 2026-12-05 13-41-46.png)
+
+![Image description](/home/artemis/Pictures/Screenshots/Screenshot From 2026-12-05 13-45-11.png) 
+
+![Image description](/home/artemis/Pictures/Screenshots/Screenshot From 2026-12-05 13-46-30.png)
+
+![Image description](/home/artemis/Pictures/Screenshots/Screenshot From 2026-12-05 13-47-29.png)
+
+![Image description](/home/artemis/Pictures/Screenshots/Screenshot From 2026-12-05 13-48-12.png)
+
+![Image description](/home/artemis/Pictures/Screenshots/Screenshot From 2026-12-05 13-49-20.png)
+
+
 ## Official references
 
 - [CRA: 2026 income-tax rates and brackets](https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html)
