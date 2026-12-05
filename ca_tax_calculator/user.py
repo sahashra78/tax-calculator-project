@@ -56,18 +56,6 @@ class User:
         self._province_code = code
         self._province_name = CanadianTaxData.get_jurisdiction_name(code)
 
-    # def prompt_residency(self) -> None:
-    #     """Interactive prompt that loops until a valid Canadian province/territory is set."""
-    #     print("\n--- STEP 1: ESTABLISH CANADIAN TAX RESIDENCY (AS OF DEC 31, 2026) ---")
-    #     print("You may enter a 2-letter code (e.g., ON, BC, QC) or full name (e.g., Ontario).")
-    #     while not self.is_residency_established:
-    #         user_input = input("Enter Province or Territory of residence: ")
-    #         try:
-    #             self.set_residency(user_input)
-    #             print(f"Residency confirmed: {self._province_name} ({self._province_code})\n")
-    #         except ValueError as e:
-    #             print(f"[Residency Error] {e}\n")
-
     def prompt_residency(self) -> None:
         """Displays a numbered list of provinces/territories until a valid one is chosen."""
         # Sort jurisdictions alphabetically by full name
